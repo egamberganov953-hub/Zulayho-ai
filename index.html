@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZULAYHO AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090912;color:white;font-family:Arial,sans-serif}
+header{padding:25px;text-align:center;background:#151323;border-bottom:1px solid #673de6}
+.logo{font-size:29px;font-weight:bold;color:#b69aff}
+.sub{color:#aaa;font-size:13px;margin-top:8px}
+main{max-width:600px;margin:auto;padding:18px}
+.welcome{text-align:center;margin:35px 0}
+.avatar{font-size:65px}
+.welcome h2{color:#c4a8ff}
+#chat{height:48vh;overflow-y:auto}
+.msg{padding:13px 16px;margin:12px 0;border-radius:16px;max-width:85%;line-height:1.5}
+.bot{background:#211b35}
+.user{background:#6541bc;margin-left:auto}
+.controls{display:flex;gap:8px;position:fixed;bottom:15px;left:12px;right:12px;max-width:576px;margin:auto}
+input{flex:1;min-width:0;padding:15px;border-radius:14px;border:1px solid #554078;background:#171523;color:white;font-size:16px}
+button{border:0;border-radius:13px;background:#7549db;color:white;padding:13px;font-size:17px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ ZULAYHO AI</div>
+<div class="sub">Sening aqlli suhbatdoshing ❤️</div>
+</header>
+<main>
+<div class="welcome">
+<div class="avatar">👩🏻‍💻</div>
+<h2>Salom! Men Zulayhoman</h2>
+<p>Sen bilan suhbatlashishga tayyorman!</p>
+</div>
+<div id="chat">
+<div class="msg bot">Salom! 😊 Men Zulayho AI. Nima haqida suhbatlashamiz?</div>
+</div>
+</main>
+<div class="controls">
+<input id="message" placeholder="Xabaringni yoz...">
+<button onclick="send()">➤</button>
+<button onclick="speak()">🎙️</button>
+</div>
+<script>
+function send(){
+let input=document.getElementById('message');
+let value=input.value.trim();
+if(!value)return;
+add(value,'user');
+input.value='';
+setTimeout(()=>{
+let answer="Qiziqarli savol! 😊 Yana gapirib ber, seni tinglayapman.";
+add(answer,'bot');
+},500);
+}
+function add(text,type){
+let div=document.createElement('div');
+div.className='msg '+type;
+div.textContent=text;
+document.getElementById('chat').appendChild(div);
+document.getElementById('chat').scrollTop=999999;
+}
+function speak(){
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert("Ovozli kiritish bu brauzerda ishlamasligi mumkin.");return;}
+let rec=new SR();
+rec.lang='uz-UZ';
+rec.onresult=e=>{
+document.getElementById('message').value=e.results[0][0].transcript;
+send();
+};
+rec.start();
+}
+</script>
+</body>
+</html>
